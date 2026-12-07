@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
@@ -14,7 +14,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: PUBLIC_APP_URL
-        value: https://helo-platform.onrender.com
+        value: https://helo-platform-bgz8.onrender.com
       - key: JWT_SECRET
         generateValue: true
       - key: SUPABASE_URL
