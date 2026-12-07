@@ -1,0 +1,9 @@
+{
+  "appId": "com.helo.app",
+  "appName": "هلو",
+  "webDir": "dist",
+  "backgroundColor": "#101827",
+  "android": {
+    "allowMixedContent": false
+  }
+}
