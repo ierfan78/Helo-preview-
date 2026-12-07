@@ -150,6 +150,65 @@ html{background:var(--bg)}body{background:radial-gradient(ellipse at 5% 0%,color
 a,[data-demo]{color:var(--acc)}button,.btn,.chip,.opt{-webkit-tap-highlight-color:transparent}
 @media(hover:hover){.card,.qa button,.stats div{transition:transform .2s,box-shadow .2s}.qa button:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(100,75,190,.45)}}
 @media(prefers-reduced-motion:no-preference){.hero{animation:heloHeroIn .55s ease both}.card{animation:heloCardIn .4s ease both}@keyframes heloHeroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes heloCardIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}}
+
+
+/* ===== HELO BALANCED PURPLE + SOFT MINT THEME ===== */
+:root{
+ --bg:#f6f3ff;--card:#f3fbf5;--ink:#282044;--mute:#77728d;--line:#dcefe1;
+ --acc:#8057f5;--acc2:#12a895;--ok:#159b68;
+ --sh:0 10px 28px -15px rgba(89,61,170,.25),0 3px 10px rgba(45,34,91,.045);
+ color-scheme:light
+}
+[data-t=dark]{
+ --bg:#111126;--card:#1c1b38;--ink:#f7f4ff;--mute:#aaa5c9;--line:#343052;
+ --acc:#a78bfa;--acc2:#2dd4bf;--ok:#45d483;
+ color-scheme:dark
+}
+html{background:var(--bg)}
+body{
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(155,140,255,.17),transparent 38%),
+  radial-gradient(ellipse at 96% 28%,rgba(95,210,145,.15),transparent 35%),
+  linear-gradient(140deg,#f5f0ff,#f0faf2 72%,#e9f7ef);
+ color:var(--ink)
+}
+#app{
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(61,205,126,.10),transparent 34%),
+  radial-gradient(ellipse at 95% 28%,rgba(128,87,245,.10),transparent 34%),
+  linear-gradient(145deg,var(--bg),#f0faf2);
+ background-size:150% 150%;
+ animation:heloSportBg 18s ease-in-out infinite alternate
+}
+[data-t=dark] #app{background:linear-gradient(145deg,#111126,#17251f 75%,#1c1b38)}
+.card,.stats div,.qa button{border-color:color-mix(in srgb,#bfe8cc 58%,var(--line));}
+.card{background:linear-gradient(145deg,color-mix(in srgb,#eaf8ee 58%,var(--card)),var(--card))}
+.hero{background:linear-gradient(120deg,#6845d8,#8057f5 58%,#a078fa)!important;box-shadow:0 14px 32px -15px rgba(103,75,210,.5)}
+.btn,.btn.primary{background:linear-gradient(120deg,#8057f5,#9b72ff 60%,#6845d8)!important;color:#fff;box-shadow:0 8px 22px -9px rgba(121,88,237,.6)}
+.nav button.on{background:linear-gradient(145deg,rgba(128,87,245,.15),rgba(45,212,191,.08));color:var(--acc)}
+.qa button:nth-child(4n+1),.qa button:nth-child(4n+2),.qa button:nth-child(4n+3),.qa button:nth-child(4n){background:linear-gradient(145deg,#eaf8ee,#f5fbf6)}
+.stats>div{background:linear-gradient(145deg,#eaf8ee,#f8fcf8)}
+.hq,.helo-m3-card{background:linear-gradient(135deg,#f0eaff 0%,#effaf2 100%)}
+.hqicon,.helo-reward-ico{background:linear-gradient(145deg,#e3f5e8,#f0eaff)}
+.bar i,.progress i,.xpbar i{background:linear-gradient(90deg,#8057f5,#a78bfa,#36c9b0)}
+#toast{background:linear-gradient(120deg,#7654e9,#12a995)}
+/* Option surfaces: pale mint instead of white; selected state stays purple */
+.opt,.chip{
+ background:linear-gradient(135deg,#e8f7ec,#f1faf3)!important;
+ border:1.5px solid #ccebd5!important;
+ color:#315d43!important;
+ box-shadow:0 4px 13px -10px rgba(35,120,72,.35)
+}
+.opt.on,.opt:focus-visible,.chip.on{
+ background:linear-gradient(120deg,#8057f5,#9b72ff)!important;
+ border-color:#8057f5!important;color:#fff!important;
+ box-shadow:0 7px 18px -8px rgba(128,87,245,.5)
+}
+[data-t=dark] .card{background:linear-gradient(145deg,#1d203b,#192d24)}
+[data-t=dark] .opt,[data-t=dark] .chip{background:linear-gradient(135deg,#20392c,#253b30)!important;border-color:#365b43!important;color:#d9f6e2!important}
+[data-t=dark] .opt.on,[data-t=dark] .chip.on{background:linear-gradient(120deg,#7650dc,#9872f4)!important;border-color:#9872f4!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){#app{animation:none}}
+
 </style>
 <style>
 /* ===== HELO SPORT GREEN ATMOSPHERE ===== */
