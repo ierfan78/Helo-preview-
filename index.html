@@ -1969,12 +1969,36 @@ function openExerciseDemo(id){
  const player=mapped?`<div class="helo-demo-frame"><iframe src="${url}" title="آموزش انیمیشنی ${esc(e.n)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" allowfullscreen></iframe></div>`:`<div class="card"><b>نمایش مستقیم برای این حرکت در دسترس نیست.</b><p class="mute">می‌توانی نام حرکت را در کتابخانه‌ی آموزش جست‌وجو کنی.</p></div>`;
  sheet(`<div class="row helo-demo-head"><div><h2 style="margin:0">${esc(e.n)}</h2><p class="mute" style="margin:3px 0 0">${MUSCLES[e.m]} · ${EQN[e.eq]}</p></div><button class="chip" id="helo-demo-close">بستن ✕</button></div>${player}<div class="card" style="margin-top:10px"><b>نکته‌ی اجرای حرکت</b><p style="margin:6px 0 0">${esc(e.cue)}</p></div><p class="mute" style="font-size:11px">انیمیشن از کتابخانه‌ی آموزشی Metabolism Lab بارگذاری می‌شود و به اینترنت نیاز دارد.</p><a class="btn alt full" href="${url}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">اگر انیمیشن داخل برنامه باز نشد، مشاهده در مرورگر ↗</a>`,()=>{const c=$("#helo-demo-close");if(c)c.onclick=closeSheet});
 }
+function heloProgressAdvice(ex){
+ const e=EXD[ex];if(!e)return "";
+ const groups={};
+ W().sets.filter(s=>s.ex===ex).forEach(s=>(groups[s.date]=groups[s.date]||[]).push(s));
+ const dates=Object.keys(groups).sort().reverse().slice(0,2);
+ if(e.u==="s"){
+  const latest=dates[0]?Math.max(...groups[dates[0]].map(s=>s.r)):0;
+  return latest?("آخرین رکورد زمانت "+fa(latest)+" ثانیه است. اگر فرم حرکتت دقیق و کنترل‌شده بود، جلسه بعد ۱ تا ۲ ثانیه بیشتر هدف بگیر."):"برای پیشنهاد پیشرفت، ابتدا چند ست ثبت کن.";
+ }
+ if(e.eq==="bw"){
+  const latest=dates[0]?Math.max(...groups[dates[0]].map(s=>s.r)):0;
+  return latest?("فعلاً روی افزایش تدریجی تکرارها تمرکز کن؛ هدف بعدی "+fa(latest+1)+" تکرار با فرم صحیح است."):"برای پیشنهاد پیشرفت، ابتدا چند ست ثبت کن.";
+ }
+ if(dates.length<2)return "برای پیشنهاد افزایش وزنه، حداقل دو جلسه‌ی ثبت‌شده لازم است. فعلاً وزنه‌ای را انتخاب کن که با فرم صحیح ۸ تا ۱۲ تکرار انجام بدهی.";
+ const recent=dates.map(d=>groups[d]);
+ const qualifies=recent.every(L=>L.length>=2&&L.every(s=>s.kg>0&&s.r>=12));
+ const loads=recent.flat().map(s=>s.kg);
+ const sameLoad=loads.every(x=>Math.abs(x-loads[0])<0.001);
+ if(qualifies&&sameLoad){
+  const next=Math.round(loads[0]*1.025*2)/2;
+  return "در دو جلسه‌ی اخیر حداقل ۱۲ تکرار را ثبت کرده‌ای. اگر همه‌ی تکرارها با دامنه‌ی کامل و بدون درد بوده‌اند، جلسه‌ی بعد حدود ۲٫۵٪ افزایش بده: از "+fa(loads[0])+" به حدود "+fa(next)+" کیلو.";
+ }
+ return "فعلاً همین وزنه را حفظ کن و به‌تدریج تکرارها را تا ۱۲ با فرم صحیح بالا ببر. اگر فرم به‌هم می‌ریزد یا درد داری، وزنه را افزایش نده.";
+}
 function exSheet(id,after){const e=EXD[id],b=best(id),S6=W().sets.filter(s=>s.ex===id),byD={};S6.forEach(s=>{const x=byD[s.date]=byD[s.date]||0;byD[s.date]=Math.max(x,e1(s.kg,s.r))});
  const pts=Object.keys(byD).sort().slice(-12).map(d=>byD[d]),today=S6.filter(s=>s.date===T()),last=b.last;
  sheet(`<h2>${e.n}</h2><p class="mute">${MUSCLES[e.m]} · ${EQN[e.eq]}</p><p>${e.cue}</p>
  <button class="btn full" id="helo-open-demo" style="margin:10px 0">▶ مشاهده انیمیشنی حرکت داخل هلو</button>
  <div class="stats"><div><b>${b.kg?fa(b.kg):"—"}</b><span class="mute">بیشترین وزنه</span></div><div><b>${b.n&&e.u!=="s"?fa(Math.round(b.e)):"—"}</b><span class="mute">قدرت تخمینی</span></div><div><b>${fa(b.n)}</b><span class="mute">ست ثبت‌شده</span></div></div>
- <div class="card"><h2>پیشرفت</h2>${line(pts)}</div>
+ <div class="card"><h2>پیشرفت</h2>${line(pts)}</div>\n <div class="card"><h2>🎯 پیشنهاد هلو برای جلسه‌ی بعد</h2><p class="mute" style="margin:6px 0 0">${heloProgressAdvice(id)}</p></div>
  <div class="card"><h2>ثبت ست</h2><div class="row">${e.u==="s"?"":`<div><label>وزنه (کیلو)</label><input id="xk" inputmode="decimal" value="${last?.kg||""}"></div>`}<div><label>${e.u==="s"?"زمان (ثانیه)":"تکرار"}</label><input id="xr" inputmode="numeric" value="${last?.r||""}"></div></div><button class="btn full" id="xa" style="margin-top:8px">ثبت ست</button>
  ${today.length?`<p class="mute">امروز: ${today.map(s=>`${fmt(s)}`).join("، ")}</p>`:""}</div>
  <div class="card"><h2>آخرین ست‌ها</h2>${S6.slice(-6).reverse().map(s=>`<div class="li"><span>${dayFa(s.date)}</span><b>${fmt(s)}</b><button class="chip" data-del="${s.id}">✕</button></div>`).join("")||'<p class="mute">هنوز ستی ثبت نشده.</p>'}</div>`,()=>{
