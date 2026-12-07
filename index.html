@@ -205,6 +205,50 @@ body{background:linear-gradient(135deg,#dff5e7,#effaf1 45%,#d8f3eb);color:var(--
 .nav{background:color-mix(in srgb,var(--card) 94%,#d1fae5)}
 #toast{background:linear-gradient(120deg,#159957,#0e9f91)}
 @media(prefers-reduced-motion:reduce){#app{animation:none}}
+</style>
+<style>
+/* ===== HELO PURPLE OPTION BUTTONS ===== */
+.opt{
+ background:linear-gradient(135deg,#f5f0ff,#eee8ff)!important;
+ border:1.5px solid #d8c8ff!important;
+ color:#38245f!important;
+ box-shadow:0 5px 14px -10px rgba(111,70,190,.45)
+}
+.opt.on,.opt:focus-visible{
+ background:linear-gradient(120deg,#8057f5,#9b72ff)!important;
+ border-color:#8057f5!important;
+ color:#fff!important;
+ box-shadow:0 7px 18px -8px rgba(128,87,245,.55)
+}
+.chip{
+ border-color:#d8c8ff;
+ background:linear-gradient(135deg,#f7f3ff,#eee8ff);
+ color:#563b88
+}
+.chip.on{
+ background:linear-gradient(120deg,#8057f5,#9b72ff)!important;
+ border-color:#8057f5!important;
+ color:#fff!important
+}
+[data-t=dark] .opt{
+ background:linear-gradient(135deg,#29213f,#34284f)!important;
+ border-color:#514071!important;
+ color:#eee6ff!important
+}
+[data-t=dark] .opt.on{
+ background:linear-gradient(120deg,#7650dc,#9872f4)!important;
+ border-color:#9872f4!important;
+ color:#fff!important
+}
+[data-t=dark] .chip{
+ background:#29213f;
+ border-color:#514071;
+ color:#e7dcff
+}
+[data-t=dark] .chip.on{
+ background:linear-gradient(120deg,#7650dc,#9872f4)!important;
+ color:#fff!important
+}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="sheetbg"></div><div id="sheet"></div><script>
 /* core.js */
 /* ===== helpers ===== */
