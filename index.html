@@ -343,6 +343,39 @@ body{background:radial-gradient(ellipse at 4% 0%,#ffb88a35,transparent 36%),radi
 [data-t=dark] .opt.on,[data-t=dark] .chip.on{background:linear-gradient(120deg,#7654d9,#9b7aef)!important;border-color:#9b7aef!important;color:#fff!important}
 #toast{background:linear-gradient(120deg,#ed7658,#24ae91);color:#fff}
 @media(prefers-reduced-motion:reduce){.helo-human{animation:none}}
+</style><style>
+/* HELO REFINED — lavender identity, mint surfaces, peach highlights */
+:root{--bg:#f6f3ff;--card:#fff;--ink:#302747;--mute:#827990;--line:#e9e2f4;--acc:#7955d9;--acc2:#48b99b;--r:22px;--sh:0 12px 30px -18px rgba(78,55,120,.28);color-scheme:light}
+[data-t=dark]{--bg:#171522;--card:#242132;--ink:#f7f2ff;--mute:#b7aec8;--line:#3a344b;--acc:#a98af6;--acc2:#55d0ae;--sh:0 12px 32px -14px #0009;color-scheme:dark}
+body{background:radial-gradient(ellipse at 0% 0%,#d9caff66,transparent 37%),radial-gradient(ellipse at 100% 20%,#bcefe155,transparent 35%),var(--bg)}
+.hd{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(18px);border-color:var(--line)}
+.card{border:1px solid var(--line);border-radius:23px;box-shadow:var(--sh)}
+.btn,.btn.primary{background:linear-gradient(120deg,#7650d7,#9876ef);color:#fff;box-shadow:0 8px 20px -10px #7955d9aa}
+.btn.alt{background:#e8f7f1;color:#327d68;border:1px solid #ccecdf;box-shadow:none}
+.hero{background:linear-gradient(120deg,#7553d4 0%,#9272e8 55%,#55c4a4 130%)!important;box-shadow:0 15px 32px -15px #7655d988}
+.nav{background:color-mix(in srgb,var(--card) 94%,transparent);border-color:var(--line);backdrop-filter:blur(18px);box-shadow:0 9px 26px -17px #59423555}
+.nav button.on{color:var(--acc);background:linear-gradient(140deg,#eee8ff,#e7f8f1)}
+.opt,.chip{background:linear-gradient(135deg,#f1edff,#e9f8f2)!important;border:1.5px solid #ddd2f7!important;color:#514078!important}
+.opt.on,.opt:focus-visible,.chip.on{background:linear-gradient(120deg,#7955dc,#9b7bf0)!important;border-color:#7955dc!important;color:#fff!important}
+.bar i,.progress i,.xpbar i{background:linear-gradient(90deg,#7955dc,#a18af2 55%,#50c5a2)}
+.hq,.helo-m3-card{background:linear-gradient(135deg,#f2edff,#eaf8f2)}
+.hqicon,.helo-reward-ico{background:linear-gradient(145deg,#eee7ff,#def6ec)}
+.mas{background:linear-gradient(145deg,#eee8ff,#e5f8f0);border:1px solid #e1d8f3;border-radius:26px;box-shadow:var(--sh)}
+.mas .bubble{background:#fff;color:#51466a;border:1px solid #e9e1f4;border-radius:18px}
+.helo-m3-avatar{background:linear-gradient(145deg,#eee7ff,#e0f6ec);border-radius:28px}
+.helo-human{display:block;overflow:visible;filter:drop-shadow(0 7px 5px #76533a20);animation:heloHumanFloat 3.8s ease-in-out infinite}
+#mas{display:flex;justify-content:center;align-items:center;min-height:180px}
+#mas .helo-human{margin:0 auto}
+.helo-m3-avatar .helo-human{max-width:100%;max-height:100%}
+@keyframes heloHumanFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.helo-back{width:38px;height:38px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#eee8ff,#e7f8f1);color:var(--acc);font-size:21px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 12px #6953a015}
+[data-t=dark] .btn.alt{background:#263c38;color:#8ce0c5;border-color:#385d53}
+[data-t=dark] .opt,[data-t=dark] .chip{background:linear-gradient(135deg,#302a43,#263b37)!important;border-color:#51466d!important;color:#e9e2fa!important}
+[data-t=dark] .opt.on,[data-t=dark] .chip.on{background:linear-gradient(120deg,#7654d9,#9b7aef)!important;border-color:#9b7aef!important;color:#fff!important}
+[data-t=dark] .mas{background:linear-gradient(145deg,#302744,#1d3934);border-color:#4b405e}
+[data-t=dark] .mas .bubble{background:#282633;color:var(--ink);border-color:var(--line)}
+#toast{background:linear-gradient(120deg,#7955dc,#36ad91);color:#fff}
+@media(prefers-reduced-motion:reduce){.helo-human{animation:none}}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="sheetbg"></div><div id="sheet"></div><script src="/runtime-config.js"></script><script>
 /* core.js */
 /* ===== helpers ===== */
@@ -1054,42 +1087,38 @@ const ARTICLES=[
 /* ===== mascot ===== */
 function mascot(lv,mood,size=170){
  const sleep=mood==="sleep",sad=mood==="sad",pump=mood==="pump",happy=mood==="happy"||pump;
- const scale=Math.min(1.13,.94+lv*.008);
+ const scale=Math.min(1.12,.94+lv*.007);
  const eyes=sleep
-  ? '<path d="M91 62q8 7 16 0M125 62q8 7 16 0" stroke="#57362f" stroke-width="3.5" stroke-linecap="round" fill="none"/>'
-  : '<ellipse cx="99" cy="61" rx="5.5" ry="8" fill="#57362f"/><ellipse cx="135" cy="61" rx="5.5" ry="8" fill="#57362f"/><circle cx="101" cy="58" r="2" fill="#fff"/><circle cx="137" cy="58" r="2" fill="#fff"/>';
+  ? '<path d="M75 91q8 7 16 0M109 91q8 7 16 0" stroke="#49302b" stroke-width="3.5" stroke-linecap="round" fill="none"/>'
+  : '<ellipse cx="83" cy="91" rx="5.5" ry="8" fill="#49302b"/><ellipse cx="117" cy="91" rx="5.5" ry="8" fill="#49302b"/><circle cx="85" cy="88" r="2" fill="#fff"/><circle cx="119" cy="88" r="2" fill="#fff"/>';
  const mouth=sleep
-  ? '<path d="M108 83q7 6 14 0" stroke="#a64d55" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  ? '<path d="M92 111q7 6 14 0" stroke="#a64d55" stroke-width="3" fill="none" stroke-linecap="round"/>'
   : sad
-   ? '<path d="M105 87q10-10 20 0" stroke="#a64d55" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-   : '<path d="M103 79q11 15 23 0" stroke="#a64d55" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M108 81h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
- const armPose=pump
-  ? '<path d="M75 132Q54 111 51 91Q49 78 59 75Q69 73 73 86L88 111" fill="none" stroke="url(#heloSkin)" stroke-width="17" stroke-linecap="round"/><path d="M145 132Q166 111 169 91Q171 78 161 75Q151 73 147 86L132 111" fill="none" stroke="url(#heloSkin)" stroke-width="17" stroke-linecap="round"/><ellipse cx="58" cy="74" rx="10" ry="12" fill="#ffc19b"/><ellipse cx="162" cy="74" rx="10" ry="12" fill="#ffc19b"/>'
-  : '<path d="M76 137Q57 153 53 179Q51 190 61 193Q71 195 76 183L91 158" fill="none" stroke="url(#heloSkin)" stroke-width="17" stroke-linecap="round"/><path d="M144 137Q163 153 167 179Q169 190 159 193Q149 195 144 183L129 158" fill="none" stroke="url(#heloSkin)" stroke-width="17" stroke-linecap="round"/><ellipse cx="59" cy="191" rx="10" ry="9" fill="#ffc19b"/><ellipse cx="161" cy="191" rx="10" ry="9" fill="#ffc19b"/>';
- const glow=lv>=10?'<ellipse cx="110" cy="145" rx="94" ry="115" fill="#ffd166" opacity=".14"/>':'';
- const crown=lv>=10?'<path d="M88 25l8-15 14 12 14-12 9 15z" fill="#ffd166" stroke="#d99a32" stroke-width="2"/>':'<path d="M111 20q-4-17 13-18q-2 14-13 18" fill="#42a66b"/><path d="M111 20q-17-12-24-1q12 8 24 1" fill="#65c58b"/>';
- const outfit=lv>=7?'#7257d9':'#ff8757';
- return '<svg class="helo-human" viewBox="0 0 220 270" width="'+size+'" height="'+(size*1.23)+'" role="img" aria-label="شخصیت انسانی هلو">'
- +'<defs><linearGradient id="heloSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd4b5"/><stop offset="1" stop-color="#f39a70"/></linearGradient><linearGradient id="heloShirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+outfit+'"/><stop offset="1" stop-color="#ffb16d"/></linearGradient><linearGradient id="heloShoe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a61e8"/><stop offset="1" stop-color="#35c9ad"/></linearGradient></defs>'
- +'<ellipse cx="110" cy="258" rx="57" ry="8" fill="#31264b" opacity=".13"/>'
- +glow
- +'<g style="transform-origin:110px 250px;transform:scale('+scale+')">'
- +'<path d="M91 202L87 239Q86 248 96 249L106 249Q113 247 111 239L112 204Z" fill="url(#heloSkin)"/><path d="M117 204L119 239Q119 248 130 249L140 249Q147 246 141 237L136 201Z" fill="url(#heloSkin)"/>'
- +'<path d="M83 244Q72 248 76 256Q79 262 108 261Q116 259 109 250L104 245Z" fill="url(#heloShoe)"/><path d="M119 244Q113 250 119 257Q125 263 151 259Q158 255 148 248L139 244Z" fill="url(#heloShoe)"/><path d="M81 255h27M123 255h25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
- +armPose
- +'<path d="M83 123Q110 111 137 123L149 186Q146 205 110 207Q74 205 71 186Z" fill="url(#heloShirt)" stroke="#e97852" stroke-width="1.5"/>'
- +'<path d="M88 127Q110 139 132 127" stroke="#fff" stroke-width="3" opacity=".65" fill="none"/><path d="M88 181Q110 190 132 181" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>'
- +'<path d="M95 115L95 129Q110 140 125 129L125 113Z" fill="url(#heloSkin)"/>'
- +'<path d="M73 40Q74 12 110 12Q148 12 148 45L145 78Q140 104 111 108Q82 104 76 78Z" fill="url(#heloSkin)" stroke="#e88f69" stroke-width="1.5"/>'
+   ? '<path d="M89 116q10-10 20 0" stroke="#a64d55" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+   : '<path d="M87 107q13 15 26 0" stroke="#a64d55" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M92 109h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+ const crown=lv>=10
+  ? '<path d="M72 40l8-15 20 12 20-12 8 15z" fill="#ffd166" stroke="#d99a32" stroke-width="2"/>'
+  : '<path d="M99 39q-4-17 13-18q-2 14-13 18" fill="#42a66b"/><path d="M99 39q-17-12-24-1q12 8 24 1" fill="#65c58b"/>';
+ const shirt=lv>=7?'#7257d9':'#8057e8';
+ const arms=pump
+  ? '<path d="M70 153Q49 133 47 111Q46 99 56 96Q66 94 70 107L82 132M130 153Q151 133 153 111Q154 99 144 96Q134 94 130 107L118 132" fill="none" stroke="#f7b28d" stroke-width="15" stroke-linecap="round"/><circle cx="54" cy="96" r="8" fill="#ffc19b"/><circle cx="146" cy="96" r="8" fill="#ffc19b"/>'
+  : '<path d="M70 151Q52 167 49 190Q48 200 58 202Q68 203 72 192L84 169M130 151Q148 167 151 190Q152 200 142 202Q132 203 128 192L116 169" fill="none" stroke="#f7b28d" stroke-width="15" stroke-linecap="round"/><circle cx="56" cy="200" r="8" fill="#ffc19b"/><circle cx="144" cy="200" r="8" fill="#ffc19b"/>';
+ return '<svg class="helo-human" viewBox="0 0 200 250" width="'+size+'" height="'+(size*1.25)+'" role="img" aria-label="شخصیت هلو">'
+ +'<defs><radialGradient id="peachHead" cx=".35" cy=".25"><stop offset="0" stop-color="#ffd9ae"/><stop offset="1" stop-color="#ff9862"/></radialGradient><linearGradient id="heloBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+shirt+'"/><stop offset="1" stop-color="#ad8cff"/></linearGradient><linearGradient id="heloShoe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35c9ad"/><stop offset="1" stop-color="#8060df"/></linearGradient></defs>'
+ +'<ellipse cx="100" cy="241" rx="48" ry="6" fill="#31264b" opacity=".12"/>'
+ +'<g style="transform-origin:100px 225px;transform:scale('+scale+')">'
+ +'<path d="M84 195L81 222Q80 229 90 230L98 230Q104 228 101 220L103 196Z" fill="#f7b28d"/><path d="M107 196L109 221Q109 229 119 230L128 229Q134 226 128 219L125 194Z" fill="#f7b28d"/>'
+ +'<path d="M78 224Q69 229 74 236Q78 241 101 239Q108 237 101 229L96 224Z" fill="url(#heloShoe)"/><path d="M110 224Q105 230 111 237Q118 242 139 237Q145 233 136 227L127 223Z" fill="url(#heloShoe)"/><path d="M79 234h21M115 234h19" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'
+ +arms
+ +'<path d="M78 143Q100 133 122 143L135 193Q132 207 100 209Q68 207 65 193Z" fill="url(#heloBody)" stroke="#6846c6" stroke-width="1.5"/><path d="M84 149Q100 159 116 149" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/><path d="M91 166h18" stroke="#fff" stroke-width="2.5" opacity=".65" stroke-linecap="round"/><path d="M92 137L92 148Q100 156 108 148L108 137Z" fill="#f7b28d"/>'
+ +'<path d="M51 68Q52 39 100 39Q148 39 149 68L145 105Q139 132 100 135Q61 132 55 105Z" fill="url(#peachHead)" stroke="#e88f69" stroke-width="1.5"/>'
  +crown
- +'<ellipse cx="86" cy="76" rx="9" ry="5" fill="#f48f8b" opacity=".55"/><ellipse cx="134" cy="76" rx="9" ry="5" fill="#f48f8b" opacity=".55"/>'
+ +'<ellipse cx="69" cy="107" rx="9" ry="5" fill="#f48f8b" opacity=".55"/><ellipse cx="131" cy="107" rx="9" ry="5" fill="#f48f8b" opacity=".55"/>'
  +eyes+mouth
- +'<path d="M79 38Q110 19 141 38" stroke="#fff1df" stroke-width="4" opacity=".55" fill="none" stroke-linecap="round"/>'
- +(lv>=4?'<circle cx="160" cy="124" r="12" fill="#ffd166"/><path d="M160 116v16M152 124h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>':'')
- +(sleep?'<text x="157" y="46" font-size="17" fill="#8d7ce0" font-weight="bold">z z</text>':'')
+ +(lv>=4?'<circle cx="154" cy="151" r="10" fill="#ffd166"/><path d="M154 145v12M148 151h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>':'')
+ +(sleep?'<text x="146" y="58" font-size="16" fill="#8d7ce0" font-weight="bold">z z</text>':'')
  +'</g></svg>';
-}
-function heloMood(){
+}function heloMood(){
  if(!S.plan)return"happy";const h=new Date().getHours(),s=scoreOf(T());
  if(D().workout?.done)return"pump";if(s>=70)return"happy";if(h<6||h>=23)return"sleep";if(h>=17&&s<30)return"sad";return"neutral";
 }
@@ -1110,7 +1139,17 @@ function sheet(html,bind){$("#sheet").innerHTML=html;document.body.classList.add
 function closeSheet(){document.body.classList.remove("sh")}
 $("#sheetbg").onclick=closeSheet;
 function updateChrome(){}
-function go(v,s){view=v;sub=s||null;draw(true)}
+const __heloNavStack=[];
+function go(v,s){
+ if(v!==view||((s||null)!==(sub||null)))__heloNavStack.push({view,sub});
+ view=v;sub=s||null;draw(true);
+}
+function goBack(){
+ const prev=__heloNavStack.pop();
+ if(prev){view=prev.view;sub=prev.sub||null}
+ else {view="home";sub=null}
+ ui.tab=null;draw(true);
+}
 function draw(anim){
  const app=$("#app");
  if(localStorage.getItem("hela_theme")==="dark")document.documentElement.dataset.t="dark";
@@ -1118,11 +1157,11 @@ function draw(anim){
  if(!S.profile||view==="onboard")return onboard(app);
  const P={home,train,food,body,more,session,learn}[view]||home;
  const old=$(".pg");const y=old?old.scrollTop:0;
- app.innerHTML=`<div class="hd">${sub?`<button id="bk">→</button>`:""}<span>${{home:"هلو 🍑",train:"تمرین",food:"تغذیه",body:"بدن من",more:"بیشتر",session:"جلسه‌ی تمرین",learn:"آموزش"}[view]}</span><span class="sp"></span><span class="mute">${AUTH?{ok:"☁️ ذخیره شد",syncing:"⏳",pending:"⏳",offline:"📴 آفلاین"}[syncState]||"☁️":"📱 محلی"}</span></div><div class="pg ${anim?"pgin":""}">${P()}</div>
+ app.innerHTML=`<div class="hd">${view!=="home"?`<button id="bk" class="helo-back" aria-label="بازگشت">→</button>`:""}<span>${{home:"هلو 🍑",train:"تمرین",food:"تغذیه",body:"بدن من",more:"بیشتر",session:"جلسه‌ی تمرین",learn:"آموزش"}[view]}</span><span class="sp"></span><span class="mute">${AUTH?{ok:"☁️ ذخیره شد",syncing:"⏳",pending:"⏳",offline:"📴 آفلاین"}[syncState]||"☁️":"📱 محلی"}</span></div><div class="pg ${anim?"pgin":""}">${P()}</div>
  <nav class="nav">${TABS.map(([k,t])=>`<button data-tab="${k}" class="${k===(sub?ui.tab||view:view)?"on":""}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${t}</button>`).join("")}</nav>`;
  if(!anim&&old)$(".pg").scrollTop=y;
- $$("[data-tab]").forEach(b=>b.onclick=()=>{ui.tab=null;go(b.dataset.tab)});
- const bk=$("#bk");if(bk)bk.onclick=()=>go(ui.tab||"home");
+ $("[data-tab]").forEach(b=>b.onclick=()=>{__heloNavStack.length=0;ui.tab=null;view=b.dataset.tab;sub=null;draw(true)});
+ const bk=$("#bk");if(bk)bk.onclick=goBack;
  (window["bind_"+view]||(()=>{}))();
  window.onSync=()=>{const s=$(".hd .mute");if(s&&AUTH)s.textContent={ok:"☁️ ذخیره شد",offline:"📴 آفلاین",syncing:"⏳",pending:"⏳"}[syncState]||""};
 }
