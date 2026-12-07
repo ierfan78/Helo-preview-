@@ -112,6 +112,44 @@ body{background:var(--bg)}#app{box-shadow:0 0 0 1px var(--line)}
 .helo-demo-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .helo-demo-frame:after{content:"در حال بارگذاری آموزش…";position:absolute;inset:auto 0 0;padding:6px 10px;text-align:center;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
 @media(max-width:420px){.helo-demo-frame{height:54vh;min-height:260px}}
+
+/* ===== HELO COLOR & SOUL UPDATE ===== */
+:root{--bg:#f4f1ff;--card:#fff;--ink:#242044;--mute:#777391;--line:#e9e3fb;--acc:#8057f5;--acc2:#12b8a6;--r:22px;--sh:0 10px 30px -14px rgba(89,61,170,.28),0 3px 10px rgba(45,34,91,.05);color-scheme:light}
+[data-t=dark]{--bg:#111126;--card:#1c1b38;--ink:#f7f4ff;--mute:#aaa5c9;--line:#343052;--acc:#a78bfa;--acc2:#2dd4bf;--sh:0 12px 32px -14px rgba(0,0,0,.7),0 0 0 1px rgba(167,139,250,.07);color-scheme:dark}
+html{background:var(--bg)}body{background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,#9b8cff 18%,transparent),transparent 38%),radial-gradient(ellipse at 100% 24%,color-mix(in srgb,#42d8c0 12%,transparent),transparent 34%),var(--bg);color:var(--ink)}
+#app{background:transparent;box-shadow:none}
+.hd{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+.card,.stats div,.qa button{border:1px solid color-mix(in srgb,var(--line) 65%,transparent);box-shadow:var(--sh)}
+.card{border-radius:24px;position:relative;overflow:hidden}.card h2,.card h3{letter-spacing:-.25px}
+.btn{background:linear-gradient(120deg,#9b70ff,#6d4ce8 55%,#5741d6);box-shadow:0 8px 22px -9px #7958ed;border:0}
+.btn.alt{background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line))}
+.chip.on,.opt.on{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc);color:var(--acc)}
+.nav{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 12px 32px -18px rgba(59,42,120,.35)}
+.nav button.on{background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 18%,var(--card)),color-mix(in srgb,#37cdb6 10%,var(--card)));color:var(--acc)}
+.hero{background:linear-gradient(125deg,#7654e9 0%,#9569f5 48%,#35c7b5 125%);color:#fff;border:0;box-shadow:0 16px 34px -15px rgba(103,75,210,.65);position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;left:-48px;top:-85px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 22px #ffffff0d,0 0 0 46px #ffffff08}
+.hero .bubble{background:#ffffff20;border:1px solid #ffffff30;color:#fff}.hero .hello small,.hero .lvl span,.hero .lvl small{color:#eee8ff}.hero .lvl b{color:#fff}
+.qa button{transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+.qa button:nth-child(4n+1){background:linear-gradient(145deg,color-mix(in srgb,#a78bfa 15%,var(--card)),var(--card))}
+.qa button:nth-child(4n+2){background:linear-gradient(145deg,color-mix(in srgb,#2dd4bf 15%,var(--card)),var(--card))}
+.qa button:nth-child(4n+3){background:linear-gradient(145deg,color-mix(in srgb,#fbbf24 15%,var(--card)),var(--card))}
+.qa button:nth-child(4n){background:linear-gradient(145deg,color-mix(in srgb,#fb7185 14%,var(--card)),var(--card))}
+.qa button:nth-child(4n+1) .ico{stroke:#8b5cf6}.qa button:nth-child(4n+2) .ico{stroke:#0d9488}.qa button:nth-child(4n+3) .ico{stroke:#d97706}.qa button:nth-child(4n) .ico{stroke:#e34f78}
+.qa button:active{transform:translateY(2px) scale(.97)}
+.stats div:nth-child(3n+1){background:linear-gradient(145deg,color-mix(in srgb,#a78bfa 14%,var(--card)),var(--card))}
+.stats div:nth-child(3n+2){background:linear-gradient(145deg,color-mix(in srgb,#2dd4bf 13%,var(--card)),var(--card))}
+.stats div:nth-child(3n){background:linear-gradient(145deg,color-mix(in srgb,#fbbf24 14%,var(--card)),var(--card))}
+.stats .ico{stroke:var(--acc)}.pill{background:color-mix(in srgb,#2dd4bf 18%,var(--card));color:var(--acc2);font-weight:800}
+.hq{background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 7%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line))}
+.hqicon,.helo-reward-ico{background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 17%,var(--card)),color-mix(in srgb,#2dd4bf 10%,var(--card)))}
+.helo-m3-card{background:linear-gradient(135deg,color-mix(in srgb,#9b70ff 10%,var(--card)),color-mix(in srgb,#2dd4bf 7%,var(--card)));border-color:color-mix(in srgb,var(--acc) 28%,var(--line))}
+.helo-m3-avatar{background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 15%,var(--card)),color-mix(in srgb,#2dd4bf 12%,var(--card)))}
+#sheet{background:var(--bg);border:1px solid var(--line);box-shadow:0 -16px 50px #17102d30}
+#toast{background:linear-gradient(120deg,#7654e9,#12a995);color:#fff;box-shadow:0 8px 24px #5940b455}
+.task{border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}.bar,.progress,.xpbar{border-radius:99px;overflow:hidden}
+a,[data-demo]{color:var(--acc)}button,.btn,.chip,.opt{-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.card,.qa button,.stats div{transition:transform .2s,box-shadow .2s}.qa button:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(100,75,190,.45)}}
+@media(prefers-reduced-motion:no-preference){.hero{animation:heloHeroIn .55s ease both}.card{animation:heloCardIn .4s ease both}@keyframes heloHeroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes heloCardIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="sheetbg"></div><div id="sheet"></div><script>
 /* core.js */
 /* ===== helpers ===== */
