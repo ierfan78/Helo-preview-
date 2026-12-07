@@ -2446,4 +2446,84 @@ window.HELO_RPG2=Object.assign({},oldAPI,{milestone3:{getEvolution:currentEvolut
   window.HELO_EXERCISE_DEMOS = { version: "1.0.0", mode: "in-app-iframe", host: "metabolismlab.co" };
 })();
 
-</script><script>if("serviceWorker" in navigator && location.protocol!=="capacitor:"){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script></body></html>
+</script><script>if("serviceWorker" in navigator && location.protocol!=="capacitor:"){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script>
+/* HELO_SESSION_RESUME_V1 — persist and resume an unfinished workout on this device. */
+(function(){
+  "use strict";
+  const draftKey=()=> "helo_active_workout_v1_"+((typeof AUTH!=="undefined"&&AUTH&&AUTH.username)||"guest");
+  const readDraft=()=>{
+    try{
+      const d=JSON.parse(localStorage.getItem(draftKey())||"null");
+      if(!d||!d.w||!Array.isArray(d.w.items)||!d.w.items.length||!d.t0) return null;
+      if(Date.now()-Number(d.t0)>7*24*60*60*1000){localStorage.removeItem(draftKey());return null;}
+      return d;
+    }catch{return null}
+  };
+  const persist=()=>{
+    try{
+      if(typeof ui==="undefined"||!ui.ses||!ui.ses.w||!Array.isArray(ui.ses.w.items))return;
+      localStorage.setItem(draftKey(),JSON.stringify(ui.ses));
+    }catch(e){console.warn("HELO workout draft could not be saved",e)}
+  };
+  const clearDraft=()=>{try{localStorage.removeItem(draftKey())}catch{}};
+
+  const originalStart=startSession;
+  startSession=function(w){originalStart(w);persist()};
+
+  const originalTrain=train;
+  train=function(){
+    const html=originalTrain();
+    const d=readDraft();
+    if(!d)return html;
+    const count=Object.values(d.done||{}).filter(Boolean).length;
+    const total=d.w.items.reduce((n,x)=>n+(Number(x.sets)||0),0);
+    return `<div class="card" style="border:1px solid var(--acc2)">
+      <div class="row"><b>⏸ تمرین نیمه‌تمام داری</b><span class="pill">${fa(count)} از ${fa(total)} ست</span></div>
+      <p class="mute">پیشرفت جلسه‌ی «${esc(d.name||d.w.name||"تمرین")}» ذخیره شده است.</p>
+      <button class="btn full" id="helo-resume-session">ادامه از همان‌جا 💪</button>
+    </div>`+html;
+  };
+
+  const originalBindTrain=bind_train;
+  bind_train=function(){
+    originalBindTrain();
+    const b=$("#helo-resume-session");
+    if(b)b.onclick=()=>{
+      const d=readDraft();
+      if(!d)return toast("جلسه‌ی ذخیره‌شده پیدا نشد");
+      ui.ses=d;ui.tab="train";go("session",1);
+    };
+  };
+
+  const originalBindSession=bind_session;
+  bind_session=function(){
+    originalBindSession();
+    const s=ui.ses;
+    if(!s)return;
+    $("[data-k]").forEach(input=>{
+      const old=input.oninput;
+      input.oninput=function(ev){if(old)old.call(this,ev);persist()};
+      const oldChange=input.onchange;
+      input.onchange=function(ev){if(oldChange)oldChange.call(this,ev);persist()};
+    });
+    $("[data-s]").forEach(button=>{
+      const old=button.onclick;
+      if(old)button.onclick=function(ev){const result=old.call(this,ev);persist();return result};
+    });
+    const finish=$("#fin");
+    if(finish){
+      const old=finish.onclick;
+      if(old)finish.onclick=function(ev){
+        const completed=Object.values(s.ids||{}).filter(Boolean).length>0;
+        const result=old.call(this,ev);
+        if(completed)clearDraft();else persist();
+        return result;
+      };
+    }
+    persist();
+  };
+  window.addEventListener("pagehide",persist);
+})();
+</script>
+</body></html>
