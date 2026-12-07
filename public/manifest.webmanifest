@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "هلو | همراه تناسب اندام",
+  "short_name": "هلو",
+  "description": "تمرین، تغذیه، عادت‌ها و بازی‌سازی زندگی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#7650dc",
+  "icons": [
+    {
+      "src": "/icons/helo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
